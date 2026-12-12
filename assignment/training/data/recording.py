@@ -62,7 +62,8 @@ def make_policy(env, spec, scene_seed, policy_seed):
         from assignment.training.data.scripted import ScriptedStackPolicy
         return ScriptedStackPolicy(env, spec.get('mode', 'nominal'), scene_seed, recovery=spec.get('recovery', False),
                                    variation=spec.get('variation'), policy_seed=policy_seed,
-                                   sweep=spec.get('sweep', False))
+                                   sweep=spec.get('sweep', False), target_placement=spec.get('target_placement', 2),
+                                   speed=spec.get('speed', 1.))
     if spec['kind'] == 'bc':
         from assignment.training.data.teacher import BCPolicy
         return BCPolicy(env, spec, policy_seed)
@@ -83,16 +84,38 @@ def rgb_steps(n, every):
     return np.unique(np.r_[np.arange(0, n+1, every), n]).astype(np.int32)
 
 
+class VideoStream:
+    """Writes an mp4 frame by frame as frames arrive, so a long episode never holds its frames in
+    memory (16 parallel 384-px diagnostic episodes would otherwise need ~1.2 GB each). The file
+    appears under its final name only after close()."""
+
+    def __init__(self, path, every=1):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.temp = self.path.with_name(self.path.stem+'.tmp.mp4')
+        self.writer = imageio.get_writer(self.temp, fps=max(1, round(1/DT/every)), codec='libx264', quality=7,
+                                         ffmpeg_params=['-movflags', '+faststart'])
+
+    def append(self, frame):
+        self.writer.append_data(frame)
+
+    def close(self, keep=True):
+        if self.writer is not None:
+            self.writer.close()
+            self.writer = None
+            if keep:
+                self.temp.replace(self.path)
+
+
 def write_video(path, frames, every=1):
-    temp = path.with_name(path.stem+'.tmp.mp4')
-    writer = imageio.get_writer(temp, fps=max(1, round(1/DT/every)), codec='libx264', quality=7,
-                                ffmpeg_params=['-movflags', '+faststart'])
+    stream = VideoStream(path, every)
     try:
         for frame in frames:
-            writer.append_data(np.concatenate(frame, axis=1))
-    finally:
-        writer.close()
-    temp.replace(path)
+            stream.append(np.concatenate(frame, axis=1))
+    except BaseException:
+        stream.close(keep=False)
+        raise
+    stream.close()
 
 
 def record_episode(root, job, render=True):

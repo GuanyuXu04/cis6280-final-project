@@ -1,0 +1,148 @@
+{
+ "runs": {
+  "final": "state-s2c-900",
+  "before": "state-s1c-900",
+  "oracle": "rule-v31-oracle-900",
+  "everyA": "gfwd-pgoal-cond-900",
+  "everyB": "gfwd-pgoal-cond-900-repro"
+ },
+ "episodes": {
+  "final": {
+   "episodes": 900,
+   "fail_eps": 0.6522222222222223,
+   "recovered": 0.7001703577512777,
+   "end_ge3": 0.6844444444444444,
+   "below_peak": 0.24333333333333335,
+   "timeout_eps": 0.05333333333333334,
+   "up_after_fail_at2": 0.8353658536585366,
+   "grasp_fail_per_attempt": 0.16685952325850498,
+   "drops_per_lift": 0.1962160512664022,
+   "drops_per_lift_tall": 0.2972275950999355,
+   "drops_per_lift_short": 0.10544611819235226,
+   "attempts_per_ep": 4.801111111111111,
+   "lifts_per_ep": 3.641111111111111,
+   "placements_per_ep": 2.9877777777777776,
+   "collapses_per_ep": 0.2877777777777778
+  },
+  "before": {
+   "episodes": 900,
+   "fail_eps": 0.6433333333333333,
+   "recovered": 0.6994818652849741,
+   "end_ge3": 0.6566666666666666,
+   "below_peak": 0.21777777777777776,
+   "timeout_eps": 0.08,
+   "up_after_fail_at2": 0.7514450867052023,
+   "grasp_fail_per_attempt": 0.1988031914893617,
+   "drops_per_lift": 0.21149068322981365,
+   "drops_per_lift_tall": 0.29261744966442954,
+   "drops_per_lift_short": 0.1416184971098266,
+   "attempts_per_ep": 5.013333333333334,
+   "lifts_per_ep": 3.577777777777778,
+   "placements_per_ep": 2.9066666666666667,
+   "collapses_per_ep": 0.28444444444444444
+  },
+  "oracle": {
+   "episodes": 900,
+   "fail_eps": 0.4711111111111111,
+   "recovered": 0.7617924528301887,
+   "end_ge3": 0.8566666666666667,
+   "below_peak": 0.16666666666666666,
+   "timeout_eps": 0.011111111111111112,
+   "up_after_fail_at2": 0.926605504587156,
+   "grasp_fail_per_attempt": 0.08967578753736491,
+   "drops_per_lift": 0.16467236467236468,
+   "drops_per_lift_tall": 0.2385904101675332,
+   "drops_per_lift_short": 0.09274873524451939,
+   "attempts_per_ep": 4.832222222222223,
+   "lifts_per_ep": 3.9,
+   "placements_per_ep": 3.4988888888888887,
+   "collapses_per_ep": 0.2111111111111111
+  },
+  "everyA": {
+   "episodes": 900,
+   "fail_eps": 0.71,
+   "recovered": 0.5712050078247262,
+   "end_ge3": 0.4077777777777778,
+   "below_peak": 0.42,
+   "timeout_eps": 0.005555555555555556,
+   "up_after_fail_at2": 0.5824915824915825,
+   "grasp_fail_per_attempt": 0.15018050541516245,
+   "drops_per_lift": 0.23972397239723972,
+   "drops_per_lift_tall": 0.4037467700258398,
+   "drops_per_lift_short": 0.09747899159663866,
+   "attempts_per_ep": 4.616666666666666,
+   "lifts_per_ep": 3.703333333333333,
+   "placements_per_ep": 2.7144444444444447,
+   "collapses_per_ep": 0.35888888888888887
+  },
+  "everyB": {
+   "episodes": 900,
+   "fail_eps": 0.68,
+   "recovered": 0.5882352941176471,
+   "end_ge3": 0.40444444444444444,
+   "below_peak": 0.4288888888888889,
+   "timeout_eps": 0.006666666666666667,
+   "up_after_fail_at2": 0.5682656826568265,
+   "grasp_fail_per_attempt": 0.14330823415108088,
+   "drops_per_lift": 0.24059018367961457,
+   "drops_per_lift_tall": 0.4105744125326371,
+   "drops_per_lift_short": 0.09502515371716043,
+   "attempts_per_ep": 4.5744444444444445,
+   "lifts_per_ep": 3.69,
+   "placements_per_ep": 2.7644444444444445,
+   "collapses_per_ep": 0.3977777777777778
+  }
+ },
+ "decisions": {
+  "final": {
+   "agree_pre": 0.9239260824860048,
+   "agree_post": 0.6466396285932866,
+   "wrongbox_pre": 0.007202255443151935,
+   "wrongbox_post": 0.21975612449324058,
+   "post_block_share": 0.31235085582975713,
+   "tower_flips_per_ep": 1.2333333333333334,
+   "close_early_post": 0.07442806090902422,
+   "close_late_post": 0.038251537921421906
+  },
+  "before": {
+   "agree_pre": 0.9142505537779966,
+   "agree_post": 0.623580971503591,
+   "wrongbox_pre": 0.009059233449477353,
+   "wrongbox_post": 0.2566488589512804,
+   "post_block_share": 0.3377170390751837,
+   "tower_flips_per_ep": 2.0866666666666664,
+   "close_early_post": 0.07047841532164646,
+   "close_late_post": 0.01974090663371689
+  }
+ },
+ "gap": {
+  "final": {
+   "pairs": 900,
+   "gap": 0.4222222222222222,
+   "oracle_higher": 0.4122222222222222,
+   "ours_higher": 0.13444444444444445,
+   "only_ours_failed_eps": 297,
+   "both_failed_eps": 290,
+   "both_clean_eps": 179,
+   "only_oracle_failed_eps": 134,
+   "only_ours_failed_share": 0.3655555555555556,
+   "both_failed_share": 0.10111111111111111,
+   "both_clean_share": 0.025555555555555557,
+   "only_oracle_failed_share": -0.07
+  },
+  "before": {
+   "pairs": 900,
+   "gap": 0.53,
+   "oracle_higher": 0.4622222222222222,
+   "ours_higher": 0.13555555555555557,
+   "only_ours_failed_eps": 323,
+   "both_failed_eps": 256,
+   "both_clean_eps": 153,
+   "only_oracle_failed_eps": 168,
+   "only_ours_failed_share": 0.42,
+   "both_failed_share": 0.15222222222222223,
+   "both_clean_share": 0.03888888888888889,
+   "only_oracle_failed_share": -0.0811111111111111
+  }
+ }
+}
