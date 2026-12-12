@@ -20,7 +20,7 @@ The estimators and the regressor were trained on rollouts of a privileged rule o
 |---|---|
 | Course baseline, one sample, no goal | 1.27 |
 | Course baseline planner, every-80 subgoals | 1.41 |
-| **Ours** (course evaluator) | `python scripts/summarize_results.py results/val` |
+| **Ours** (course evaluator, `results/val/`) | **3.17** |
 
 ## Reproduce
 

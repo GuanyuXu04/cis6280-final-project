@@ -232,7 +232,8 @@ def figures(E, F):
           ('Goal-cond. policy, every-80', E['pgoalA'], GRAY, None),
           ('  replicate', E['pgoalB'], GRAY, None),
           ('Ours before the DAgger round', E['stateOne'], LIGHT, None),
-          ('Ours: estimated-state subgoals', E['final'], BLUE, None),
+          ('Ours: estimated-state subgoals', E['stateVec'], BLUE, None),
+          ('  same, course evaluator', E['official'], BLUE, None),
           ('Privileged oracle (ceiling)', E['oracle'] or E['oracleVtwo'], LIGHT, None)],
          F/'stages.pdf', 'Mean boxes, validation (900 episodes)')
     bars([('Every-80 subgoals', E['tEvery'], GRAY, None),
@@ -248,7 +249,7 @@ def figures(E, F):
     fig, ax = plt.subplots(figsize=(3.4, 1.7))
     k = np.arange(5)
     for off, (label, runs, color) in zip((-.2, .2), (('Every-80 (2 runs)', (E['pgoalA'], E['pgoalB']), GRAY),
-                                                     ('Ours', (E['final'],), BLUE))):
+                                                     ('Ours', (E['stateVec'],), BLUE))):
         eps = [e for r in runs for e in r]
         share = [100*np.mean([e['final_count'] == i for e in eps]) for i in k]
         ax.bar(k+off, share, width=.38, color=color, label=label, zorder=2)
